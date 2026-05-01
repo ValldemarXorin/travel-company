@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: travel-company
+  mvc:
+    log-resolved-exception: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  profiles:
+    active: h2
+
+server:
+  port: 8092
+  servlet:
+    context-path: /property-view

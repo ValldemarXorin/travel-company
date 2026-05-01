@@ -1,0 +1,69 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-unique-amenity-name
+      author: ValldemarXorin
+      changes:
+        - addUniqueConstraint:
+            tableName: amenities
+            columnNames: name
+            constraintName: uk_amenities_name
+
+  - changeSet:
+      id: 004-unique-hotel-name-address
+      author: ValldemarXorin
+      changes:
+        - addUniqueConstraint:
+            tableName: hotels
+            columnNames: name, city, street, house_number
+            constraintName: uk_hotels_name_city_street_house
+
+  - changeSet:
+      id: 004-index-hotels-brand
+      author: ValldemarXorin
+      changes:
+        - createIndex:
+            tableName: hotels
+            indexName: idx_hotels_brand
+            columns:
+              - column:
+                  name: brand
+
+  - changeSet:
+      id: 004-index-hotels-city
+      author: ValldemarXorin
+      changes:
+        - createIndex:
+            tableName: hotels
+            indexName: idx_hotels_city
+            columns:
+              - column:
+                  name: city
+
+  - changeSet:
+      id: 004-index-hotels-country
+      author: ValldemarXorin
+      changes:
+        - createIndex:
+            tableName: hotels
+            indexName: idx_hotels_country
+            columns:
+              - column:
+                  name: country
+
+  - changeSet:
+      id: 004-index-hotel-amenities
+      author: ValldemarXorin
+      changes:
+        - createIndex:
+            tableName: hotels_amenities
+            indexName: idx_hotel_amenities_hotel
+            columns:
+              - column:
+                  name: hotel_id
+
+        - createIndex:
+            tableName: hotels_amenities
+            indexName: idx_hotel_amenities_amenity
+            columns:
+              - column:
+                  name: amenity_id

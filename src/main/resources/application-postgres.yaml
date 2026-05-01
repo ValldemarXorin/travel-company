@@ -1,0 +1,10 @@
+spring:
+  config:
+    activate:
+      on-profile: postgres
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/hotelsdb
+    username: postgres
+    password: Qp45gf29_3
+    driver-class-name: org.postgresql.Driver
